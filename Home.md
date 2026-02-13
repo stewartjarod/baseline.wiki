@@ -9,7 +9,7 @@ Guardrails is a fast, Rust-based CI tool that enforces bans, ratchets, and desig
 ## Quick Navigation
 
 ### Getting Started
-- **[[Getting Started]]** — Install, initialize, and run your first scan
+- **[[Getting Started]]** — Install (`npx code-guardrails` or `cargo install guardrails`), initialize, and run your first scan
 
 ### Reference
 - **[[CLI Reference]]** — All commands, flags, and output formats

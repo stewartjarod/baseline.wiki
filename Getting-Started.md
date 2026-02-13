@@ -2,13 +2,28 @@
 
 ## Installation
 
-### Build from source
+### npm (recommended)
+
+Run instantly with no install:
+
+```bash
+npx code-guardrails scan
+```
+
+Or install globally:
+
+```bash
+npm install -g code-guardrails
+guardrails scan
+```
+
+### Cargo
 
 ```bash
 cargo install guardrails
 ```
 
-Or clone and build locally:
+### Build from source
 
 ```bash
 git clone https://github.com/stewartjarod/guardrails.git
