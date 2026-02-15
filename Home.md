@@ -14,7 +14,7 @@ Guardrails is a fast, Rust-based CI tool that enforces bans, ratchets, and desig
 ### Reference
 - **[[CLI Reference]]** — All commands, flags, and output formats
 - **[[Configuration Reference]]** — Full TOML schema and every config field
-- **[[Presets]]** — Built-in rule sets: `shadcn-strict`, `shadcn-migrate`, `ai-safety`
+- **[[Presets]]** — Built-in rule sets: `shadcn-strict`, `shadcn-migrate`, `ai-safety`, `security`, `nextjs`, `ai-codegen`
 
 ### Rule Types
 - **[[Rule Types]]** — Overview of all 9 rule types
@@ -29,7 +29,7 @@ Guardrails is a fast, Rust-based CI tool that enforces bans, ratchets, and desig
   - [[tailwind-theme-tokens]] — Ban raw colors, enforce semantic tokens
 
 ### Features
-- **[[Output Formats]]** — `pretty`, `json`, `compact`, `github`, `sarif`
+- **[[Output Formats]]** — `pretty`, `json`, `compact`, `github`, `sarif`, `markdown`
 - **[[Auto-Fix]]** — Automatic fixes with `--fix` and `--dry-run`
 - **[[Plugins]]** — Load rules from external TOML files
 - **[[Escape Hatches]]** — Suppress violations with inline comments

@@ -50,6 +50,57 @@ Bans deprecated packages that AI coding tools frequently reintroduce.
 | `no-lodash` | [[banned-dependency]] | error | lodash banned (use native JS) |
 | `no-deprecated-request` | [[banned-dependency]] | error | request, request-promise banned |
 
+### `security`
+
+Catches common security anti-patterns: hardcoded secrets, XSS vectors, insecure URLs, and committed env files.
+
+| Rule ID | Type | Severity | Description |
+|---|---|---|---|
+| `no-env-files` | [[file-presence]] | error | `.env`, `.env.local`, `.env.development`, `.env.production`, `.env.staging` forbidden |
+| `no-hardcoded-secrets` | [[banned-pattern]] | error | Regex detects `api_key`, `password`, `secret_key`, etc. assigned to string literals (8+ chars) |
+| `no-eval` | [[banned-pattern]] | error | `eval()` banned |
+| `no-dangerous-html` | [[banned-pattern]] | error | `dangerouslySetInnerHTML` banned |
+| `no-innerhtml` | [[banned-pattern]] | error | `.innerHTML =` / `.innerHTML +=` banned |
+| `no-console-log` | [[banned-pattern]] | warning | `console.log()` / `console.debug()` banned (excludes test files) |
+| `no-document-write` | [[banned-pattern]] | error | `document.write()` banned |
+| `no-postmessage-wildcard` | [[banned-pattern]] | error | `postMessage(…, '*')` banned — specify target origin |
+| `no-outerhtml` | [[banned-pattern]] | error | `.outerHTML =` / `.outerHTML +=` banned |
+| `no-http-links` | [[banned-pattern]] | warning | Insecure `http://` URLs in string literals banned (excludes test files) |
+
+### `nextjs`
+
+App Router best practices. Catches patterns that break or degrade Next.js applications.
+
+| Rule ID | Type | Severity | Description |
+|---|---|---|---|
+| `use-next-image` | [[banned-pattern]] | warning | `<img` in JSX — use `next/image` for automatic optimization |
+| `no-next-head` | [[banned-import]] | error | `next/head` banned in `app/**` — use the Metadata API |
+| `no-private-env-client` | [[banned-pattern]] | error | Private `process.env.*` vars in `'use client'` files (only `NEXT_PUBLIC_*` works client-side) |
+| `require-use-client-for-hooks` | [[required-pattern]] | error | Files in `app/**` using React hooks must include `'use client'` directive |
+| `use-next-link` | [[banned-pattern]] | warning | `<a href="/"` in JSX — use `next/link` for client-side navigation |
+| `no-next-router-in-app` | [[banned-import]] | error | `next/router` banned in `app/**` — use `next/navigation` |
+| `no-sync-scripts` | [[banned-pattern]] | warning | `<script` in JSX — use `next/script` for optimized loading |
+| `no-link-fonts` | [[banned-pattern]] | warning | Google Fonts `<link>` tags — use `next/font` for zero layout shift |
+
+### `ai-codegen`
+
+Guards against common AI code generation mistakes: placeholder text, weak types, debug leftovers, and suppression comments.
+
+| Rule ID | Type | Severity | Description |
+|---|---|---|---|
+| `no-placeholder-text` | [[banned-pattern]] | warning | `lorem ipsum` detected (case-insensitive) |
+| `no-unresolved-todos` | [[banned-pattern]] | warning | `TODO`, `FIXME`, `HACK`, `XXX` in comments |
+| `no-type-any` | [[banned-pattern]] | error | `: any`, `<any>`, `, any` type annotations banned (excludes `.d.ts`) |
+| `no-empty-catch` | [[banned-pattern]] | error | Empty `catch (e) {}` blocks banned |
+| `no-console-log` | [[banned-pattern]] | warning | `console.log()` / `console.debug()` banned (excludes test files) |
+| `no-ts-ignore` | [[banned-pattern]] | error | `@ts-ignore` banned — use `@ts-expect-error` |
+| `no-as-any` | [[banned-pattern]] | error | `as any` type assertion banned |
+| `no-eslint-disable` | [[banned-pattern]] | warning | `eslint-disable` comments banned |
+| `no-ts-nocheck` | [[banned-pattern]] | error | `@ts-nocheck` banned — fix type errors instead |
+| `no-var` | [[banned-pattern]] | error | `var` declarations banned — use `let` / `const` (excludes `.d.ts`) |
+| `no-require-in-ts` | [[banned-pattern]] | warning | `require()` in TypeScript — use ES module `import` |
+| `no-non-null-assertion` | [[banned-pattern]] | warning | Non-null assertion `!.` / `![` banned — use optional chaining or null checks |
+
 ---
 
 ## Overriding Preset Rules

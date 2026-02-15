@@ -1,6 +1,6 @@
 # Output Formats
 
-Guardrails supports 5 output formats, selected with `-f` or `--format`:
+Guardrails supports 6 output formats, selected with `-f` or `--format`:
 
 ```bash
 guardrails scan -f json
@@ -126,6 +126,58 @@ This enables violations to appear in the **Security > Code scanning alerts** tab
 
 ---
 
+## `markdown`
+
+Markdown tables for PR summaries and `$GITHUB_STEP_SUMMARY`. Groups violations by severity, then by file.
+
+```bash
+guardrails scan -f markdown
+```
+
+```markdown
+## Guardrails Report
+
+**2 errors, 1 warning** (14 files scanned, 8 rules loaded)
+
+### Errors
+
+**`src/utils/helpers.ts`**
+
+| Line | Rule | Message | Suggestion |
+|---|---|---|---|
+| 1 | `no-moment` | moment.js is deprecated — use date-fns or Temporal API | import { format } from 'date-fns' |
+
+### Warnings
+
+**`src/components/Card.tsx`**
+
+| Line | Rule | Message | Suggestion |
+|---|---|---|---|
+| 7 | `theme-tokens` | Use shadcn semantic token instead of raw color | Use bg-background instead |
+
+### Ratchet Rules
+
+| Rule | Status | Count |
+|---|---|---|
+| `legacy-api` | PASS | 3 / 5 |
+| `old-pattern` | OVER | 10 / 5 |
+```
+
+When used with `--changed-only`, the report header shows the diff context:
+
+```markdown
+Scanned 3 changed files against `main`
+```
+
+Write to GitHub Actions step summary:
+
+```yaml
+- name: Guardrails
+  run: guardrails scan -f markdown >> $GITHUB_STEP_SUMMARY
+```
+
+---
+
 ## Choosing a Format
 
 | Use Case | Format |
@@ -134,4 +186,5 @@ This enables violations to appear in the **Security > Code scanning alerts** tab
 | Scripting / piping | `compact` |
 | CI tooling integration | `json` |
 | GitHub Actions inline annotations | `github` |
+| GitHub Actions step summary | `markdown` |
 | GitHub Code Scanning | `sarif` |
