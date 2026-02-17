@@ -79,10 +79,10 @@ Same class extraction as [[tailwind-dark-mode]]:
 
 ## Auto-Fix Support
 
-This rule supports `--fix`. When a mapping exists, guardrails can automatically replace the raw class with the semantic token:
+This rule supports `--fix`. When a mapping exists, baseline can automatically replace the raw class with the semantic token:
 
 ```bash
-guardrails scan --fix
+baseline scan --fix
 ```
 
 See [[Auto-Fix]] for details.

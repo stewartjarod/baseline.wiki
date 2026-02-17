@@ -4,10 +4,10 @@ Plugins let you organize rules into separate TOML files and share them across pr
 
 ## Loading Plugins
 
-Add plugin paths to the `[guardrails]` section:
+Add plugin paths to the `[baseline]` section:
 
 ```toml
-[guardrails]
+[baseline]
 plugins = ["./plugins/react-rules.toml", "./plugins/security-rules.toml"]
 ```
 
@@ -19,7 +19,7 @@ plugins = ["./plugins/*.toml"]
 
 ## Writing a Plugin File
 
-A plugin file is a standard TOML file containing `[[rule]]` entries — the same format as your main config, but without the `[guardrails]` section:
+A plugin file is a standard TOML file containing `[[rule]]` entries — the same format as your main config, but without the `[baseline]` section:
 
 ```toml
 # plugins/react-rules.toml
@@ -68,14 +68,14 @@ If a plugin rule has the same `id` as a preset rule, the plugin overrides the pr
 
 ```
 my-monorepo/
-├── guardrails-shared/
+├── baseline-shared/
 │   ├── base-rules.toml
 │   └── security-rules.toml
 ├── apps/
 │   ├── web/
-│   │   └── guardrails.toml    # plugins = ["../../guardrails-shared/*.toml"]
+│   │   └── baseline.toml    # plugins = ["../../baseline-shared/*.toml"]
 │   └── mobile/
-│       └── guardrails.toml    # plugins = ["../../guardrails-shared/*.toml"]
+│       └── baseline.toml    # plugins = ["../../baseline-shared/*.toml"]
 ```
 
 ### Separate rules by concern
@@ -92,7 +92,7 @@ plugins/
 
 ```toml
 # Main config loads shared rules
-[guardrails]
+[baseline]
 plugins = ["./shared-rules.toml"]
 
 # Team-specific override

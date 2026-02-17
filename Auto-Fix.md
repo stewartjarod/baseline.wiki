@@ -1,20 +1,20 @@
 # Auto-Fix
 
-Guardrails can automatically apply fixes for certain violations using the `--fix` flag.
+Baseline can automatically apply fixes for certain violations using the `--fix` flag.
 
 ## Usage
 
 ```bash
 # Apply fixes directly
-guardrails scan --fix
+baseline scan --fix
 
 # Preview what would change without modifying files
-guardrails scan --fix --dry-run
+baseline scan --fix --dry-run
 ```
 
 ## How It Works
 
-1. Guardrails runs the scan as normal
+1. Baseline runs the scan as normal
 2. For violations that have fix data (an `old` → `new` text replacement), it collects the fixes
 3. With `--fix`, it applies all fixes by replacing the old text with the new text in each file
 4. With `--fix --dry-run`, it shows what would change without writing to disk
@@ -40,7 +40,7 @@ Rules that produce structured fix data:
 Always preview with `--dry-run` first:
 
 ```bash
-guardrails scan --fix --dry-run
+baseline scan --fix --dry-run
 ```
 
 This shows each replacement that would be made:

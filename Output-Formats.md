@@ -1,9 +1,9 @@
 # Output Formats
 
-Guardrails supports 6 output formats, selected with `-f` or `--format`:
+Baseline supports 6 output formats, selected with `-f` or `--format`:
 
 ```bash
-guardrails scan -f json
+baseline scan -f json
 ```
 
 ---
@@ -40,7 +40,7 @@ ratchet  ratchet-legacy-fetch  42 / 47 (5 remaining)
 Machine-readable JSON for tooling integration.
 
 ```bash
-guardrails scan -f json
+baseline scan -f json
 ```
 
 ```json
@@ -72,7 +72,7 @@ guardrails scan -f json
 One violation per line, grep-friendly. Violations go to stdout, summary to stderr.
 
 ```bash
-guardrails scan -f compact
+baseline scan -f compact
 ```
 
 ```
@@ -83,7 +83,7 @@ src/components/BadCard.tsx:7:21 error [enforce-dark-mode] Missing dark: variant 
 Useful for piping to other tools:
 
 ```bash
-guardrails scan -f compact | grep "error" | wc -l
+baseline scan -f compact | grep "error" | wc -l
 ```
 
 ---
@@ -93,7 +93,7 @@ guardrails scan -f compact | grep "error" | wc -l
 GitHub Actions workflow annotation format. Violations appear as inline annotations directly on PR diffs.
 
 ```bash
-guardrails scan -f github
+baseline scan -f github
 ```
 
 ```
@@ -110,7 +110,7 @@ See [[CI Integration]] for the full GitHub Actions setup.
 [SARIF v2.1.0](https://docs.oasis-open.org/sarif/sarif/v2.1.0/sarif-v2.1.0.html) format for GitHub Code Scanning integration. Includes fix information when available.
 
 ```bash
-guardrails scan -f sarif > results.sarif
+baseline scan -f sarif > results.sarif
 ```
 
 Upload to GitHub Code Scanning:
@@ -131,11 +131,11 @@ This enables violations to appear in the **Security > Code scanning alerts** tab
 Markdown tables for PR summaries and `$GITHUB_STEP_SUMMARY`. Groups violations by severity, then by file.
 
 ```bash
-guardrails scan -f markdown
+baseline scan -f markdown
 ```
 
 ```markdown
-## Guardrails Report
+## Baseline Report
 
 **2 errors, 1 warning** (14 files scanned, 8 rules loaded)
 
@@ -172,8 +172,8 @@ Scanned 3 changed files against `main`
 Write to GitHub Actions step summary:
 
 ```yaml
-- name: Guardrails
-  run: guardrails scan -f markdown >> $GITHUB_STEP_SUMMARY
+- name: Baseline
+  run: baseline scan -f markdown >> $GITHUB_STEP_SUMMARY
 ```
 
 ---

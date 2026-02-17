@@ -1,9 +1,9 @@
 # Presets
 
-Presets are curated sets of rules you can load with a single line. Use `extends` in the `[guardrails]` section:
+Presets are curated sets of rules you can load with a single line. Use `extends` in the `[baseline]` section:
 
 ```toml
-[guardrails]
+[baseline]
 extends = ["shadcn-strict"]
 ```
 
@@ -108,7 +108,7 @@ Guards against common AI code generation mistakes: placeholder text, weak types,
 Any `[[rule]]` in your config with the same `id` as a preset rule **replaces it entirely**:
 
 ```toml
-[guardrails]
+[baseline]
 extends = ["shadcn-strict"]
 
 # Override: downgrade theme tokens from error to warning
@@ -125,7 +125,7 @@ message = "Use shadcn semantic token instead of raw color"
 Rules with new IDs are appended after preset rules:
 
 ```toml
-[guardrails]
+[baseline]
 extends = ["shadcn-strict"]
 
 # This is a new rule, added alongside the 5 preset rules

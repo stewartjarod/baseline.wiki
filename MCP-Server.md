@@ -1,11 +1,11 @@
 # MCP Server
 
-Guardrails includes a built-in [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) server, allowing AI tools like Cursor, Claude Code, Windsurf, and others to run guardrails checks programmatically.
+Baseline includes a built-in [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) server, allowing AI tools like Cursor, Claude Code, Windsurf, and others to run baseline checks programmatically.
 
 ## Starting the Server
 
 ```bash
-guardrails mcp --config guardrails.toml
+baseline mcp --config baseline.toml
 ```
 
 The server runs over stdio using line-delimited JSON-RPC.
@@ -14,7 +14,7 @@ The server runs over stdio using line-delimited JSON-RPC.
 
 The MCP server exposes two tools:
 
-### `guardrails_scan`
+### `baseline_scan`
 
 Scan files or inline content for rule violations.
 
@@ -28,7 +28,7 @@ Scan files or inline content for rule violations.
 
 **Returns:** JSON with `violations` array and `summary` counts, including fix data when available.
 
-### `guardrails_list_rules`
+### `baseline_list_rules`
 
 List all configured rules and their descriptions.
 
@@ -45,9 +45,9 @@ Add to your project's `.claude/settings.json` or global Claude Code settings:
 ```json
 {
   "mcpServers": {
-    "guardrails": {
-      "command": "guardrails",
-      "args": ["mcp", "--config", "guardrails.toml"]
+    "baseline": {
+      "command": "baseline",
+      "args": ["mcp", "--config", "baseline.toml"]
     }
   }
 }
@@ -60,9 +60,9 @@ Add to your `.cursor/mcp.json`:
 ```json
 {
   "mcpServers": {
-    "guardrails": {
-      "command": "guardrails",
-      "args": ["mcp", "--config", "guardrails.toml"]
+    "baseline": {
+      "command": "baseline",
+      "args": ["mcp", "--config", "baseline.toml"]
     }
   }
 }
@@ -70,7 +70,7 @@ Add to your `.cursor/mcp.json`:
 
 ### Claude Code Hooks
 
-You can also run guardrails as a hook that executes after file writes. See `examples/claude-code-hooks.json` in the repository for an example configuration that automatically checks files after Claude Code modifies them.
+You can also run baseline as a hook that executes after file writes. See `examples/claude-code-hooks.json` in the repository for an example configuration that automatically checks files after Claude Code modifies them.
 
 ## Protocol Details
 
@@ -88,8 +88,8 @@ The server implements MCP protocol version `2024-11-05` with the following metho
 
 ```json
 → {"jsonrpc":"2.0","id":1,"method":"initialize","params":{}}
-← {"jsonrpc":"2.0","id":1,"result":{"protocolVersion":"2024-11-05","capabilities":{"tools":{}},"serverInfo":{"name":"guardrails","version":"0.1.0"}}}
+← {"jsonrpc":"2.0","id":1,"result":{"protocolVersion":"2024-11-05","capabilities":{"tools":{}},"serverInfo":{"name":"baseline","version":"0.1.0"}}}
 
-→ {"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"guardrails_scan","arguments":{"content":"import moment from 'moment';","filename":"test.ts"}}}
+→ {"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"baseline_scan","arguments":{"content":"import moment from 'moment';","filename":"test.ts"}}}
 ← {"jsonrpc":"2.0","id":2,"result":{"content":[{"type":"text","text":"{\"violations\":[...],\"summary\":{...}}"}]}}
 ```

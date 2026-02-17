@@ -31,7 +31,7 @@ suggest = "Add WHERE organizationId = $orgId to scope the query"
 
 ## How It Works
 
-1. Guardrails finds each occurrence of `pattern` (the trigger)
+1. Baseline finds each occurrence of `pattern` (the trigger)
 2. From that line, it looks forward up to `max_count` lines
 3. If `condition_pattern` is NOT found within that window, a violation is reported
 4. If `condition_pattern` IS found, the check passes for that occurrence

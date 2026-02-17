@@ -2,7 +2,7 @@
 
 Counts total occurrences of a pattern across all matching files and enforces a ceiling. The ceiling only goes down over time, preventing regressions while you migrate at your own pace.
 
-This is the signature guardrails rule type — it solves the problem ESLint can't: **"we have 200 legacy calls and the number keeps going up."**
+This is the signature baseline rule type — it solves the problem ESLint can't: **"we have 200 legacy calls and the number keeps going up."**
 
 ## How It Works
 
@@ -42,10 +42,10 @@ suggest = "import { apiFetch } from '@company/http'"
 Use the `baseline` command:
 
 ```bash
-guardrails baseline .
+baseline baseline .
 ```
 
-This writes `.guardrails-baseline.json` with counts per ratchet rule.
+This writes `.baseline-snapshot.json` with counts per ratchet rule.
 
 ### Step 2: Set the ceiling
 

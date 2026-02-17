@@ -1,6 +1,6 @@
 # Rule Types
 
-Guardrails ships with 9 built-in rule types covering imports, patterns, dependencies, file structure, incremental migration, and design system enforcement.
+Baseline ships with 9 built-in rule types covering imports, patterns, dependencies, file structure, incremental migration, and design system enforcement.
 
 | Rule Type | Purpose | Scans |
 |---|---|---|

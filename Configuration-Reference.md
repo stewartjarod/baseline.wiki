@@ -1,13 +1,13 @@
 # Configuration Reference
 
-Everything lives in a single `guardrails.toml` at the root of your project.
+Everything lives in a single `baseline.toml` at the root of your project.
 
 ---
 
 ## Global Section
 
 ```toml
-[guardrails]
+[baseline]
 name = "my-project"
 include = ["src/**/*", "app/**/*", "components/**/*"]
 exclude = ["**/node_modules/**", "**/dist/**"]
@@ -146,7 +146,7 @@ message = "Import shadcn wrappers, not Radix directly"
 When using `extends`, any `[[rule]]` with the same `id` as a preset rule replaces the preset version entirely:
 
 ```toml
-[guardrails]
+[baseline]
 extends = ["shadcn-strict"]
 
 # Override the preset's use-theme-tokens rule (change severity from error to warning)

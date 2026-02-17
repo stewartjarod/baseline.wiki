@@ -1,27 +1,27 @@
 # Git-Aware Scanning
 
-Guardrails can scan only files that changed relative to a base branch, making CI runs faster and output more relevant.
+Baseline can scan only files that changed relative to a base branch, making CI runs faster and output more relevant.
 
 ## Usage
 
 ```bash
 # Auto-detect base branch
-guardrails scan --changed-only
+baseline scan --changed-only
 
 # Specify base branch explicitly
-guardrails scan --changed-only --base develop
+baseline scan --changed-only --base develop
 ```
 
 ## How It Works
 
-1. Guardrails runs `git diff --diff-filter=ACMR base...HEAD` to find changed files
+1. Baseline runs `git diff --diff-filter=ACMR base...HEAD` to find changed files
 2. Only files that were Added, Copied, Modified, or Renamed are included
 3. The scan runs only on those files, applying all configured rules
 4. Deleted files are excluded
 
 ## Base Ref Resolution
 
-When `--base` is not specified, guardrails attempts to detect the base ref automatically:
+When `--base` is not specified, baseline attempts to detect the base ref automatically:
 
 | Source | Environment Variable | Priority |
 |---|---|---|
@@ -32,7 +32,7 @@ When `--base` is not specified, guardrails attempts to detect the base ref autom
 
 ## Ref Resolution Fallbacks
 
-If the base ref can't be found locally (common in CI with shallow clones), guardrails:
+If the base ref can't be found locally (common in CI with shallow clones), baseline:
 
 1. Tries the ref as-is (e.g., `main`)
 2. Tries with `origin/` prefix (e.g., `origin/main`)
@@ -77,8 +77,8 @@ Use `--changed-only` locally to only check your uncommitted/unpushed changes:
 
 ```bash
 # Check files changed since main
-guardrails scan --changed-only
+baseline scan --changed-only
 
 # Check files changed since a feature branch
-guardrails scan --changed-only --base feature/auth
+baseline scan --changed-only --base feature/auth
 ```

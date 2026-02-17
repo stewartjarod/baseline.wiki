@@ -1,15 +1,15 @@
-# Guardrails Wiki
+# Baseline Wiki
 
 **Stop AI from undoing your team's decisions.**
 
-Guardrails is a fast, Rust-based CI tool that enforces bans, ratchets, and design system rules that ESLint can't express — so Cursor, Copilot, and Claude stop reintroducing the patterns you already migrated away from.
+Baseline is a fast, Rust-based CI tool that enforces bans, ratchets, and design system rules that ESLint can't express — so Cursor, Copilot, and Claude stop reintroducing the patterns you already migrated away from.
 
 ---
 
 ## Quick Navigation
 
 ### Getting Started
-- **[[Getting Started]]** — Install (`npx code-guardrails` or `cargo install guardrails`), initialize, and run your first scan
+- **[[Getting Started]]** — Install (`npx code-baseline` or `cargo install code-baseline`), initialize, and run your first scan
 
 ### Reference
 - **[[CLI Reference]]** — All commands, flags, and output formats

@@ -1,25 +1,25 @@
 # Escape Hatches
 
-Sometimes a specific violation is intentional. Guardrails supports inline comments to suppress violations on a case-by-case basis.
+Sometimes a specific violation is intentional. Baseline supports inline comments to suppress violations on a case-by-case basis.
 
 ## Syntax
 
 ### Suppress a specific rule on the current line
 
 ```js
-const color = "bg-red-500"; // guardrails:allow-enforce-dark-mode
+const color = "bg-red-500"; // baseline:allow-enforce-dark-mode
 ```
 
 ### Suppress all rules on the current line
 
 ```js
-import moment from 'moment'; // guardrails:allow-all
+import moment from 'moment'; // baseline:allow-all
 ```
 
 ### Suppress a specific rule on the next line
 
 ```js
-// guardrails:allow-next-line enforce-dark-mode
+// baseline:allow-next-line enforce-dark-mode
 <div className="bg-white">
 ```
 
@@ -27,9 +27,9 @@ import moment from 'moment'; // guardrails:allow-all
 
 | Comment | Scope |
 |---|---|
-| `// guardrails:allow-{rule-id}` | Current line, specific rule |
-| `// guardrails:allow-all` | Current line, all rules |
-| `// guardrails:allow-next-line {rule-id}` | Next line, specific rule |
+| `// baseline:allow-{rule-id}` | Current line, specific rule |
+| `// baseline:allow-all` | Current line, all rules |
+| `// baseline:allow-next-line {rule-id}` | Next line, specific rule |
 
 ## Best Practices
 
@@ -38,7 +38,7 @@ import moment from 'moment'; // guardrails:allow-all
 - **Add context** — include a brief explanation after the suppression comment:
 
 ```js
-// guardrails:allow-next-line enforce-dark-mode — status indicator, intentionally unthemed
+// baseline:allow-next-line enforce-dark-mode — status indicator, intentionally unthemed
 <span className="bg-green-500 rounded-full w-2 h-2" />
 ```
 
@@ -55,6 +55,6 @@ The escape hatch comments work in any language that uses `//` comments:
 For HTML, use HTML comments:
 
 ```html
-<!-- guardrails:allow-enforce-dark-mode -->
+<!-- baseline:allow-enforce-dark-mode -->
 <div class="bg-white">
 ```

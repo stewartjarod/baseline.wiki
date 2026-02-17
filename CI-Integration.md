@@ -1,6 +1,6 @@
 # CI Integration
 
-Guardrails is designed for CI-first enforcement. It provides multiple integration options.
+Baseline is designed for CI-first enforcement. It provides multiple integration options.
 
 ---
 
@@ -12,13 +12,13 @@ The simplest setup — uses the provided `action.yml`:
 
 ```yaml
 jobs:
-  guardrails:
+  baseline:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: stewartjarod/guardrails@main
+      - uses: stewartjarod/baseline@main
         with:
-          config: guardrails.toml
+          config: baseline.toml
           paths: .
           changed-only: auto      # Enables --changed-only on PRs
           fail-on-warning: false
@@ -28,12 +28,12 @@ jobs:
 
 | Input | Default | Description |
 |---|---|---|
-| `config` | `guardrails.toml` | Path to config file |
+| `config` | `baseline.toml` | Path to config file |
 | `paths` | `.` | Paths to scan (space-separated) |
 | `changed-only` | `auto` | `"auto"` enables on PRs, `"true"` / `"false"` to force |
 | `base` | — | Base ref for diff (auto-detected from `GITHUB_BASE_REF`) |
 | `fail-on-warning` | `false` | Fail the check if warnings are found |
-| `version` | `latest` | Version of guardrails to install |
+| `version` | `latest` | Version of baseline to install |
 
 #### Action Outputs
 
@@ -44,11 +44,11 @@ jobs:
 
 ### Manual Workflow Setup
 
-For more control, install and run guardrails directly:
+For more control, install and run baseline directly:
 
 ```yaml
 jobs:
-  guardrails:
+  baseline:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -58,11 +58,11 @@ jobs:
       - name: Install Rust
         uses: dtolnay/rust-toolchain@stable
 
-      - name: Install guardrails
-        run: cargo install guardrails
+      - name: Install baseline
+        run: cargo install code-baseline
 
-      - name: Run guardrails
-        run: guardrails scan --format github --changed-only
+      - name: Run baseline
+        run: baseline scan --format github --changed-only
 ```
 
 The `--format github` flag produces annotations that appear inline on PR diffs:
@@ -77,8 +77,8 @@ The `--format github` flag produces annotations that appear inline on PR diffs:
 Upload results to GitHub Code Scanning for a richer experience:
 
 ```yaml
-      - name: Run guardrails (SARIF)
-        run: guardrails scan --format sarif > results.sarif
+      - name: Run baseline (SARIF)
+        run: baseline scan --format sarif > results.sarif
         continue-on-error: true
 
       - name: Upload SARIF
@@ -97,13 +97,13 @@ Add to your `.pre-commit-config.yaml`:
 
 ```yaml
 repos:
-  - repo: https://github.com/stewartjarod/guardrails
+  - repo: https://github.com/stewartjarod/baseline
     rev: main
     hooks:
-      - id: guardrails
+      - id: baseline
 ```
 
-This runs guardrails on staged JS/TS/HTML/JSON files with `--format compact`.
+This runs baseline on staged JS/TS/HTML/JSON files with `--format compact`.
 
 ### Manual git hook
 
@@ -111,7 +111,7 @@ Create `.git/hooks/pre-commit`:
 
 ```bash
 #!/bin/sh
-guardrails scan --format compact
+baseline scan --format compact
 ```
 
 ```bash
@@ -123,16 +123,16 @@ chmod +x .git/hooks/pre-commit
 ## GitLab CI
 
 ```yaml
-guardrails:
+baseline:
   stage: test
   script:
-    - cargo install guardrails
-    - guardrails scan --format compact --changed-only
+    - cargo install code-baseline
+    - baseline scan --format compact --changed-only
   rules:
     - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
 ```
 
-Guardrails auto-detects the base ref from `CI_MERGE_REQUEST_TARGET_BRANCH_NAME`.
+Baseline auto-detects the base ref from `CI_MERGE_REQUEST_TARGET_BRANCH_NAME`.
 
 ---
 
@@ -143,19 +143,19 @@ pipelines:
   pull-requests:
     '**':
       - step:
-          name: Guardrails
+          name: Baseline
           script:
-            - cargo install guardrails
-            - guardrails scan --format compact --changed-only
+            - cargo install code-baseline
+            - baseline scan --format compact --changed-only
 ```
 
-Guardrails auto-detects the base ref from `BITBUCKET_PR_DESTINATION_BRANCH`.
+Baseline auto-detects the base ref from `BITBUCKET_PR_DESTINATION_BRANCH`.
 
 ---
 
 ## CI Environment Auto-Detection
 
-When `--changed-only` is used without `--base`, guardrails auto-detects the base ref from CI environment variables:
+When `--changed-only` is used without `--base`, baseline auto-detects the base ref from CI environment variables:
 
 | CI Provider | Environment Variable |
 |---|---|
@@ -164,4 +164,4 @@ When `--changed-only` is used without `--base`, guardrails auto-detects the base
 | Bitbucket Pipelines | `BITBUCKET_PR_DESTINATION_BRANCH` |
 | Fallback | `main` |
 
-If the ref can't be found locally, guardrails attempts a shallow fetch (`git fetch --depth=1 origin <ref>`) before failing.
+If the ref can't be found locally, baseline attempts a shallow fetch (`git fetch --depth=1 origin <ref>`) before failing.

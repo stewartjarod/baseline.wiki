@@ -1,12 +1,12 @@
 # CLI Reference
 
 ```
-guardrails <COMMAND>
+baseline <COMMAND>
 
 Commands:
   scan        Scan files for rule violations (default)
   baseline    Count ratchet pattern occurrences and write baseline JSON
-  init        Generate a starter guardrails.toml for your project
+  init        Generate a starter baseline.toml for your project
   mcp         Run as an MCP (Model Context Protocol) server over stdio
 ```
 
@@ -17,7 +17,7 @@ Commands:
 The primary command. Scans files for rule violations.
 
 ```
-guardrails scan [OPTIONS] [PATHS]...
+baseline scan [OPTIONS] [PATHS]...
 ```
 
 ### Arguments
@@ -30,7 +30,7 @@ guardrails scan [OPTIONS] [PATHS]...
 
 | Flag | Description | Default |
 |---|---|---|
-| `-c, --config <PATH>` | Path to config file | `guardrails.toml` |
+| `-c, --config <PATH>` | Path to config file | `baseline.toml` |
 | `-f, --format <FORMAT>` | Output format (see [[Output Formats]]) | `pretty` |
 | `--stdin` | Read file content from stdin instead of disk | — |
 | `--filename <NAME>` | Virtual filename for glob matching when using `--stdin` | — |
@@ -43,22 +43,22 @@ guardrails scan [OPTIONS] [PATHS]...
 
 ```bash
 # Scan with default settings
-guardrails scan
+baseline scan
 
 # Scan specific directories
-guardrails scan src/ app/ components/
+baseline scan src/ app/ components/
 
 # JSON output for tooling
-guardrails scan -f json
+baseline scan -f json
 
 # Scan a single file from stdin (useful for editor integration)
-cat src/BadCard.tsx | guardrails scan --stdin --filename src/BadCard.tsx
+cat src/BadCard.tsx | baseline scan --stdin --filename src/BadCard.tsx
 
 # Preview auto-fixes without applying them
-guardrails scan --fix --dry-run
+baseline scan --fix --dry-run
 
 # Only scan files changed in this PR
-guardrails scan --changed-only --base main
+baseline scan --changed-only --base main
 ```
 
 ---
@@ -68,7 +68,7 @@ guardrails scan --changed-only --base main
 Counts occurrences of all ratchet patterns across the codebase and writes a baseline JSON file. Used to initialize ratchet `max_count` values.
 
 ```
-guardrails baseline [OPTIONS] <PATHS>...
+baseline baseline [OPTIONS] <PATHS>...
 ```
 
 ### Arguments
@@ -81,47 +81,47 @@ guardrails baseline [OPTIONS] <PATHS>...
 
 | Flag | Description | Default |
 |---|---|---|
-| `-c, --config <PATH>` | Path to config file | `guardrails.toml` |
-| `-o, --output <PATH>` | Output file for baseline JSON | `.guardrails-baseline.json` |
+| `-c, --config <PATH>` | Path to config file | `baseline.toml` |
+| `-o, --output <PATH>` | Output file for baseline JSON | `.baseline-snapshot.json` |
 
 ### Example
 
 ```bash
-guardrails baseline . -o .guardrails-baseline.json
+baseline baseline . -o .baseline-snapshot.json
 ```
 
 ---
 
 ## `init`
 
-Generates a starter `guardrails.toml` tailored to your project type. See [[Getting Started]] for detection logic.
+Generates a starter `baseline.toml` tailored to your project type. See [[Getting Started]] for detection logic.
 
 ```
-guardrails init [OPTIONS]
+baseline init [OPTIONS]
 ```
 
 ### Options
 
 | Flag | Description | Default |
 |---|---|---|
-| `-o, --output <PATH>` | Output file path | `guardrails.toml` |
+| `-o, --output <PATH>` | Output file path | `baseline.toml` |
 | `--force` | Overwrite existing config file | — |
 
 ---
 
 ## `mcp`
 
-Runs guardrails as an MCP (Model Context Protocol) server over stdio. See [[MCP Server]] for setup instructions.
+Runs baseline as an MCP (Model Context Protocol) server over stdio. See [[MCP Server]] for setup instructions.
 
 ```
-guardrails mcp [OPTIONS]
+baseline mcp [OPTIONS]
 ```
 
 ### Options
 
 | Flag | Description | Default |
 |---|---|---|
-| `-c, --config <PATH>` | Path to config file | `guardrails.toml` |
+| `-c, --config <PATH>` | Path to config file | `baseline.toml` |
 
 ---
 
