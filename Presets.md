@@ -75,7 +75,7 @@ App Router best practices. Catches patterns that break or degrade Next.js applic
 |---|---|---|---|
 | `use-next-image` | [[banned-pattern]] | warning | `<img` in JSX — use `next/image` for automatic optimization |
 | `no-next-head` | [[banned-import]] | error | `next/head` banned in `app/**` — use the Metadata API |
-| `no-private-env-client` | [[banned-pattern]] | error | Private `process.env.*` vars in `'use client'` files (only `NEXT_PUBLIC_*` works client-side) |
+| `no-private-env-client` | [[banned-pattern]] | error | Private `process.env.*` vars in `'use client'` files (only `NEXT_PUBLIC_*` works client-side). Uses `skip_strings` to ignore matches inside string literals. |
 | `require-use-client-for-hooks` | [[required-pattern]] | error | Files in `app/**` using React hooks must include `'use client'` directive |
 | `use-next-link` | [[banned-pattern]] | warning | `<a href="/"` in JSX — use `next/link` for client-side navigation |
 | `no-next-router-in-app` | [[banned-import]] | error | `next/router` banned in `app/**` — use `next/navigation` |
@@ -148,3 +148,35 @@ Presets are merged left-to-right. If two presets define the same rule ID, the la
 # Result: use-theme-tokens is "warning" (shadcn-migrate wins)
 extends = ["shadcn-strict", "shadcn-migrate"]
 ```
+
+## Scoped Presets (Monorepos)
+
+In a monorepo with multiple apps, you can apply different presets to different directories using `[[baseline.scoped]]`. Each entry takes a `preset` name and a `path` to scope it to:
+
+```toml
+[baseline]
+extends = ["react", "security"]   # applied globally
+
+[[baseline.scoped]]
+preset = "nextjs"
+path = "apps/web"
+
+[[baseline.scoped]]
+preset = "react-native"
+path = "apps/mobile"
+```
+
+### How it works
+
+- Each scoped preset's rule globs are automatically prefixed with the `path`. For example, a rule matching `**/*.tsx` in the `nextjs` preset becomes `apps/web/*.tsx` when scoped to `apps/web`.
+- Rules with no glob get a catch-all `{path}/**` glob so they only match files under that directory.
+- `exclude_glob`, `required_files`, and `forbidden_files` are also prefixed with the scoped path.
+- User-defined `[[rule]]` entries with the same `id` as a scoped preset rule will override it, just like with global presets.
+
+### When to use scoped vs global presets
+
+| Scenario | Use |
+|---|---|
+| Rule applies everywhere | `extends = ["preset"]` |
+| Rule applies to one app in a monorepo | `[[baseline.scoped]]` |
+| Same preset globally + scoped | Don't put it in both — use `[[baseline.scoped]]` only for the directory that needs it |

@@ -24,6 +24,7 @@ plugins = ["./plugins/react-rules.toml"]
 | `exclude` | string[] | No | See below | Glob patterns for files to skip |
 | `extends` | string[] | No | `[]` | [[Presets]] to load (e.g., `"shadcn-strict"`) |
 | `plugins` | string[] | No | `[]` | Paths to external [[Plugins]] TOML files |
+| `scoped` | array of tables | No | `[]` | [[Presets#scoped-presets-monorepos\|Scoped presets]] for monorepos |
 
 ### Default Excludes
 
@@ -79,6 +80,7 @@ suggest = "import { format } from 'date-fns'"
 | `packages` | string[] | `banned-import`, `banned-dependency` | Package names to ban |
 | `pattern` | string | `banned-pattern`, `required-pattern`, `ratchet`, `window-pattern` | String or regex pattern to match |
 | `regex` | bool | Pattern-based rules | Treat `pattern` as regex (default: `false`) |
+| `skip_strings` | bool | `banned-pattern` | Ignore matches inside string literals / template strings (default: `false`, requires `ast` feature) |
 | `manifest` | string | `banned-dependency` | Specific manifest file to check (omit for auto-detect) |
 | `required_files` | string[] | `file-presence` | Files that must exist |
 | `forbidden_files` | string[] | `file-presence` | Files that must NOT exist |
@@ -159,3 +161,28 @@ message = "Use shadcn semantic token instead of raw color"
 ```
 
 See [[Presets]] for the full list of preset rules and their IDs.
+
+---
+
+## Scoped Presets
+
+Apply a preset only to files under a specific directory. Useful for monorepos where different apps need different rule sets:
+
+```toml
+[[baseline.scoped]]
+preset = "nextjs"
+path = "apps/web"
+
+[[baseline.scoped]]
+preset = "react-native"
+path = "apps/mobile"
+```
+
+### Fields
+
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `preset` | string | **Yes** | Preset name (same values as `extends`) |
+| `path` | string | **Yes** | Directory path to scope the preset to |
+
+Rule globs, exclude globs, and file-presence paths are automatically prefixed with the scoped `path`. See [[Presets#scoped-presets-monorepos]] for details.

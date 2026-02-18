@@ -21,6 +21,7 @@ suggest = "import { logger } from '@company/logger'"
 |---|---|---|
 | `pattern` | **Yes** | Literal string or regex pattern to match |
 | `regex` | No | Treat `pattern` as regex (default: `false`) |
+| `skip_strings` | No | Ignore matches inside string literals and template strings (default: `false`, requires `ast` feature) |
 | `glob` | No | File glob pattern to scope the rule |
 | `exclude_glob` | No | Skip specific paths |
 | `file_contains` | No | Only check files containing this string |
@@ -64,7 +65,25 @@ severity = "error"
 pattern = "process.env.SECRET"
 glob = "src/**/*.{ts,tsx}"
 file_contains = "'use client'"
+skip_strings = true
 message = "Do not access private env vars in client components"
+```
+
+### Skip matches inside strings
+
+When `skip_strings = true`, matches inside string literals (`"..."`, `'...'`) and template strings (`` `...` ``) are ignored. This prevents false positives when banned patterns appear in documentation strings, error messages, or code examples embedded in your source.
+
+This feature requires the `ast` feature flag (`cargo install code-baseline --features ast`). Without it, `skip_strings` is accepted but has no effect.
+
+```toml
+[[rule]]
+id = "no-eval"
+type = "banned-pattern"
+severity = "error"
+pattern = "eval("
+skip_strings = true     # won't flag: const msg = "don't use eval()"
+glob = "src/**/*.{ts,tsx}"
+message = "eval() is a security risk"
 ```
 
 ## Literal vs Regex
