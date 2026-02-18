@@ -10,7 +10,7 @@ extends = ["shadcn-strict"]
 You can combine multiple presets:
 
 ```toml
-extends = ["shadcn-migrate", "ai-safety"]
+extends = ["shadcn-migrate", "dependency-hygiene"]
 ```
 
 When presets share rules with the same `id`, later presets override earlier ones.
@@ -40,9 +40,9 @@ A gentler version for teams migrating to shadcn. Theme tokens are warnings inste
 | `enforce-dark-mode` | [[tailwind-dark-mode]] | error | Dark variant required for all color classes |
 | `use-theme-tokens` | [[tailwind-theme-tokens]] | **warning** | Encourages semantic tokens without blocking PRs |
 
-### `ai-safety`
+### `dependency-hygiene`
 
-Bans deprecated packages that AI coding tools frequently reintroduce.
+Bans deprecated packages that AI coding tools frequently reintroduce. (Alias: `ai-safety` for backward compatibility.)
 
 | Rule ID | Type | Severity | Description |
 |---|---|---|---|
@@ -100,6 +100,41 @@ Guards against common AI code generation mistakes: placeholder text, weak types,
 | `no-var` | [[banned-pattern]] | error | `var` declarations banned — use `let` / `const` (excludes `.d.ts`) |
 | `no-require-in-ts` | [[banned-pattern]] | warning | `require()` in TypeScript — use ES module `import` |
 | `no-non-null-assertion` | [[banned-pattern]] | warning | Non-null assertion `!.` / `![` banned — use optional chaining or null checks |
+
+### `react`
+
+18 correctness rules that prevent bugs, crashes, and SSR failures in React applications. Uses AST analysis for component-aware detection.
+
+Key rules include: `no-array-index-key`, `no-conditional-render-zero`, `no-nested-component-def`, `no-dangerous-html`, `no-derived-state-effect` (AST), `no-fetch-in-effect`, `no-lazy-state-init`, `no-object-dep-array` (AST), `no-default-object-prop`, `no-unsafe-createcontext-default`, `no-usestate-browser-api`, `no-clone-element`, `no-react-children-api`, `no-direct-document-query`, `max-component-size` (AST), `prefer-use-reducer` (AST), `no-cascading-set-state` (AST), `no-new-function`.
+
+### `react-opinions`
+
+12 style, performance, and bundle size rules. These are valuable but opinionated — separate from correctness rules so teams can opt in independently.
+
+Key rules include: `no-full-lodash-import`, `no-moment`, `no-moment-dep`, `no-transition-all`, `no-layout-animation`, `no-sequential-await`, `no-regexp-in-render` (AST), `no-lucide-barrel`, `no-mui-barrel`, `no-mui-icons-barrel`, `no-react-icons-barrel`, `no-date-fns-barrel`.
+
+### `react-19`
+
+2 rules for React 19-specific patterns. Only use this preset if your project is on React 19+.
+
+| Rule ID | Type | Severity | Description |
+|---|---|---|---|
+| `no-forwardref` | [[banned-pattern]] | warning | `forwardRef` deprecated in React 19 — use ref prop directly |
+| `no-use-context` | [[banned-pattern]] | warning | `useContext` deprecated in React 19 — use `use()` |
+
+### `nextjs-best-practices`
+
+21 rules covering images, routing, scripts/fonts, server/client boundaries, SEO metadata, server actions (auth + validation), hydration, component size, and nested components.
+
+### `accessibility`
+
+9 rules using AST analysis for accurate accessibility checks. Flags interactive elements missing ARIA roles, focus indicators removed without alternatives, and common a11y anti-patterns.
+
+Key rules include: `no-div-click-handler` (AST), `no-span-click-handler` (AST), `no-outline-none` (AST), `require-img-alt` (AST), `no-user-scalable-no`, `no-unrestricted-autofocus`, `no-transition-all`, `no-hardcoded-date-format`, `no-onclick-navigation`.
+
+### `react-native`
+
+13 rules for React Native projects. Bans deprecated components (Touchable*), legacy shadows, and common performance anti-patterns.
 
 ---
 

@@ -34,6 +34,7 @@ Rules that produce structured fix data:
 | [[file-presence]] | No |
 | [[ratchet]] | No |
 | [[window-pattern]] | No |
+| AST rules (`max-component-size`, `no-nested-components`, etc.) | No |
 
 ## Dry Run
 

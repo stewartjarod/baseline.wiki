@@ -14,10 +14,10 @@ Baseline is a fast, Rust-based CI tool that enforces bans, ratchets, and design 
 ### Reference
 - **[[CLI Reference]]** — All commands, flags, and output formats
 - **[[Configuration Reference]]** — Full TOML schema and every config field
-- **[[Presets]]** — Built-in rule sets: `shadcn-strict`, `shadcn-migrate`, `ai-safety`, `security`, `nextjs`, `ai-codegen`
+- **[[Presets]]** — Built-in rule sets: `shadcn-strict`, `shadcn-migrate`, `dependency-hygiene`, `security`, `nextjs`, `ai-codegen`, `react`, `react-opinions`, `react-19`, `nextjs-best-practices`, `accessibility`, `react-native`
 
 ### Rule Types
-- **[[Rule Types]]** — Overview of all 9 rule types
+- **[[Rule Types]]** — Overview of all rule types (9 regex/string + 11 AST)
   - [[banned-import]] — Stop deprecated package imports
   - [[banned-pattern]] — Block unwanted code patterns
   - [[banned-dependency]] — Audit manifest files for banned packages

@@ -84,7 +84,7 @@ suggest = "import { format } from 'date-fns'"
 | `manifest` | string | `banned-dependency` | Specific manifest file to check (omit for auto-detect) |
 | `required_files` | string[] | `file-presence` | Files that must exist |
 | `forbidden_files` | string[] | `file-presence` | Files that must NOT exist |
-| `max_count` | int | `ratchet` | Maximum allowed total occurrences across codebase |
+| `max_count` | int | `ratchet`, `window-pattern`, `max-component-size`, `prefer-use-reducer`, `no-cascading-set-state` | Maximum allowed occurrences (ratchet), window size in lines (window-pattern), or threshold for AST rules |
 | `allowed_classes` | string[] | `tailwind-dark-mode`, `tailwind-theme-tokens` | CSS classes exempt from checks |
 | `token_map` | string[] | `tailwind-theme-tokens` | Custom `"raw-class=semantic-class"` mappings |
 | `condition_pattern` | string | `required-pattern`, `window-pattern` | Secondary pattern for conditional logic |
