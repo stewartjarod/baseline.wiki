@@ -186,19 +186,29 @@ extends = ["shadcn-strict", "shadcn-migrate"]
 
 ## Scoped Presets (Monorepos)
 
-In a monorepo with multiple apps, you can apply different presets to different directories using `[[baseline.scoped]]`. Each entry takes a `preset` name and a `path` to scope it to:
+In a monorepo with multiple apps, you can apply different presets to different directories using `[[baseline.scoped]]`. Each entry takes a `preset` name (or array of names) and a `path` to scope it to:
 
 ```toml
 [baseline]
 extends = ["react", "security"]   # applied globally
 
 [[baseline.scoped]]
-preset = "nextjs"
+preset = ["nextjs", "shadcn-strict"]
 path = "apps/web"
 
 [[baseline.scoped]]
 preset = "react-native"
 path = "apps/mobile"
+```
+
+The `preset` field accepts either a single string or an array of strings, so these are equivalent:
+
+```toml
+# single preset
+preset = "nextjs"
+
+# multiple presets in one entry
+preset = ["nextjs", "shadcn-strict"]
 ```
 
 ### How it works

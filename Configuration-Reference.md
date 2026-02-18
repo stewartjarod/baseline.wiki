@@ -170,7 +170,7 @@ Apply a preset only to files under a specific directory. Useful for monorepos wh
 
 ```toml
 [[baseline.scoped]]
-preset = "nextjs"
+preset = ["nextjs", "shadcn-strict"]
 path = "apps/web"
 
 [[baseline.scoped]]
@@ -182,7 +182,8 @@ path = "apps/mobile"
 
 | Field | Type | Required | Description |
 |---|---|---|---|
-| `preset` | string | **Yes** | Preset name (same values as `extends`) |
+| `preset` | string \| string[] | **Yes** | Preset name or array of preset names (same values as `extends`) |
 | `path` | string | **Yes** | Directory path to scope the preset to |
+| `exclude_rules` | string[] | No | Rule IDs to exclude from the scoped presets |
 
 Rule globs, exclude globs, and file-presence paths are automatically prefixed with the scoped `path`. See [[Presets#scoped-presets-monorepos]] for details.
